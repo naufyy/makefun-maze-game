@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Maze — carry the light out</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🕯️ Lantern Maze <span class="sub">CARRY THE LIGHT OUT</span></h1>
+    <span id="hud-level-name">Floor 1 · Cellar</span>
+    <div id="hud">
+      <span class="stat"><span class="label">TIME</span><b id="hud-time">00:00</b></span>
+      <span class="stat"><span class="label">MOVES</span><b id="hud-moves">0</b></span>
+      <span class="stat"><span class="label">FLOOR</span><b id="hud-floor">1 / 3</b></span>
+      <span class="stat"><span class="label">KEYS</span><b id="hud-keys">🗝 0</b></span>
+      <span class="stat" id="oil-wrap"><span class="label">OIL</span><span id="oil-bar"><span id="hud-oil"></span></span><span id="hud-oil-text">100%</span></span>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="920" height="640"></canvas>
+    <div id="side">
+      <h2>MAP — FILLS AS YOU GO</h2>
+      <canvas id="minimap" width="272" height="200"></canvas>
+      <p id="hud-message">Light your lantern and find the glowing EXIT gate.</p>
+      <ul id="legend">
+        <li><span class="swatch">🗝</span> Brass key — opens one locked door</li>
+        <li><span class="swatch">🔥</span> Oil flask — feeds your lantern</li>
+        <li><span class="swatch">▲</span> Spike trap — a wrong turn costs +5s</li>
+        <li><span class="swatch">🚪</span> Locked door — needs a key</li>
+        <li><span class="swatch">✦</span> EXIT gate — the way down, and out</li>
+      </ul>
+      <p id="controls">WASD / arrow keys to move · click a cell to walk there<br>
+      R restart · M mute sound<br>
+      The map only shows where your light has been.</p>
+    </div>
+  </div>
+</div>
+<div id="overlay" class="hidden"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
