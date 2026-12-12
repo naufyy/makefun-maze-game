@@ -11,9 +11,17 @@ import { buildDossier } from "./vendor/makefun-game.ts";
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
+// Clear only what is inside the output directory. The directory itself
+// is a mount point the program does not own, so it must never be removed,
+// renamed, or recreated — only its entries go, and only then if it exists.
 function wipe(dir: string): void {
-  if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
+  if (!existsSync(dir)) {
+    mkdirSync(dir, { recursive: true });
+    return;
+  }
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
 }
 
 function copyTree(name: string): void {
